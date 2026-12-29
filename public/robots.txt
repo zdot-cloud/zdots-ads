@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ads.zdots.net/sitemap.xml
