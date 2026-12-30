@@ -133,7 +133,9 @@ export function ContactDesk() {
               </p>
 
               <p className="mt-4 font-mono text-[13px] text-soft">
-                Official Handle: <span className="text-ink">{ZDOTS_CONTACT.whatsappHandle}</span>
+                WhatsApp:{" "}
+                <span className="font-medium text-ink">{ZDOTS_CONTACT.whatsappDisplay}</span>{" "}
+                <span className="text-mute">({ZDOTS_CONTACT.whatsappHandle})</span>
               </p>
             </div>
 
