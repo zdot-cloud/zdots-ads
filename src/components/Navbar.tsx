@@ -1,19 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { ZDOTS_CONTACT } from "../data/adsData";
 
-const NAV_LINKS = [
-  { label: "Ecosystem", href: "#ecosystem" },
-  { label: "Ad Formats", href: "#formats" },
-  { label: "How It Works", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-];
-
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -42,7 +33,7 @@ export function Navbar() {
           : "border-b border-transparent bg-surface/80 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#"
           className="inline-flex items-center focus-visible:outline-none"
@@ -51,16 +42,7 @@ export function Navbar() {
           <BrandMark />
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[13px] font-medium text-mute transition-colors duration-200 hover:text-ink"
-            >
-              {item.label}
-            </a>
-          ))}
+        <div className="flex items-center gap-3">
           <a
             href={ZDOTS_CONTACT.parentUrl}
             target="_blank"
@@ -70,9 +52,7 @@ export function Navbar() {
             zdots.net
             <ArrowUpRight className="size-3.5 opacity-70" />
           </a>
-        </nav>
 
-        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={toggleTheme}
@@ -88,56 +68,13 @@ export function Navbar() {
           </button>
 
           <a
-            href="#book"
+            href="#contact"
             className="hidden h-8 items-center justify-center rounded-full bg-accent px-4 text-[13px] font-medium text-white transition-[background-color,transform] duration-200 ease-apple hover:bg-[#0077ed] active:scale-[0.97] sm:inline-flex"
           >
-            Book Campaign
+            Contact ZDOTS
           </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-            className="inline-flex size-8 items-center justify-center rounded-full bg-black/[0.06] text-ink md:hidden dark:bg-white/[0.1]"
-          >
-            {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-          </button>
         </div>
       </div>
-
-      {mobileOpen && (
-        <div className="border-t border-line/70 bg-surface px-4 pb-5 pt-3 md:hidden">
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-mist"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href={ZDOTS_CONTACT.parentUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-medium text-mute transition-colors hover:bg-mist hover:text-ink"
-            >
-              Visit zdots.net
-              <ArrowUpRight className="size-4" />
-            </a>
-            <a
-              href="#book"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex h-10 items-center justify-center rounded-full bg-accent px-5 text-[14px] font-medium text-white"
-            >
-              Book Campaign
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
