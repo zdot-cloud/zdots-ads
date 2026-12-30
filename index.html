@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="h-full antialiased">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -9,7 +9,7 @@
     <title>ZDOTS Ads | Advertise Across Crkle &amp; the ZDOTS Ecosystem</title>
     <meta
       name="description"
-      content="Place high-visibility native, banner, and interstitial ads directly inside Crkle and ZDOTS apps &amp; websites. Managed campaigns with fast launch and transparent reporting."
+      content="Advertise across Crkle and ZDOTS apps &amp; websites. Contact ZDOTS directly via WhatsApp (+880 1872-645606) or Email (contact@zdots.net) with your ad details."
     />
     <meta name="author" content="ZDOTS" />
     <link rel="canonical" href="https://ads.zdots.net/" />
@@ -19,15 +19,10 @@
     <meta property="og:title" content="ZDOTS Ads | Advertise Across Crkle &amp; the ZDOTS Ecosystem" />
     <meta
       property="og:description"
-      content="Place high-visibility native, banner, and interstitial ads directly inside Crkle and ZDOTS apps &amp; websites."
+      content="Contact ZDOTS directly via WhatsApp or Email to advertise inside Crkle and ZDOTS apps &amp; websites."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@zdotsnet" />
-    <meta name="twitter:title" content="ZDOTS Ads | Advertise Across Crkle &amp; the ZDOTS Ecosystem" />
-    <meta
-      name="twitter:description"
-      content="Place high-visibility native, banner, and interstitial ads directly inside Crkle and ZDOTS apps &amp; websites."
-    />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -46,22 +41,911 @@
           var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           if (stored === "dark" || (!stored && prefersDark)) {
             document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
           }
         } catch (e) {}
       })();
     </script>
     <style>
-      @media (hover: hover) and (pointer: fine) {
-        html, body { cursor: url("./cursors/dark/arrow.cur"), default; }
-        a, button, [role="button"], [role="tab"], label, select, input[type="submit"], input[type="button"], .cursor-pointer { cursor: url("./cursors/dark/hand.cur"), pointer; }
-        input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea { cursor: url("./cursors/dark/ibeam.cur"), text; }
+      :root {
+        --surface: #ffffff;
+        --ink: #1d1d1f;
+        --mute: #6e6e73;
+        --soft: #86868b;
+        --line: #d2d2d7;
+        --mist: #f5f5f7;
+        --mist-hover: #ebebf0;
+        --accent: #0071e3;
+        --accent-hover: #0077ed;
+        --nav-bg: rgba(251, 251, 253, 0.84);
+        --green-bg: rgba(37, 211, 102, 0.14);
+        --green-text: #1fa855;
+        --btn-ghost-bg: rgba(0, 0, 0, 0.06);
+        --btn-ghost-hover: rgba(0, 0, 0, 0.11);
+        color-scheme: light;
+      }
+
+      .dark {
+        --surface: #000000;
+        --ink: #f5f5f7;
+        --mute: #a1a1a6;
+        --soft: #86868b;
+        --line: #2c2c2e;
+        --mist: #141416;
+        --mist-hover: #1d1d20;
+        --accent: #0a84ff;
+        --accent-hover: #1f8fff;
+        --nav-bg: rgba(16, 16, 18, 0.84);
+        --green-bg: rgba(48, 209, 88, 0.15);
+        --green-text: #30d158;
+        --btn-ghost-bg: rgba(255, 255, 255, 0.1);
+        --btn-ghost-hover: rgba(255, 255, 255, 0.18);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter",
+          "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: -0.011em;
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Navbar */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+        background: var(--nav-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .nav-inner {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand-wordmark {
+        height: 22px;
+        width: auto;
+        display: block;
+        transform: translateY(-1px);
+      }
+
+      .brand-wordmark.dark-only {
+        display: none;
+      }
+
+      .dark .brand-wordmark.light-only {
+        display: none;
+      }
+
+      .dark .brand-wordmark.dark-only {
+        display: block;
+      }
+
+      .brand-fallback {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        display: none;
+      }
+
+      .badge-pill {
+        border: 1px solid var(--line);
+        background: var(--mist);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--mute);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink);
+      }
+
+      .theme-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--btn-ghost-bg);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+
+      .theme-btn:hover {
+        background: var(--btn-ghost-hover);
+      }
+
+      .theme-btn:active {
+        transform: scale(0.92);
+      }
+
+      .theme-btn .sun-icon {
+        display: none;
+        color: #ffd60a;
+      }
+
+      .dark .theme-btn .sun-icon {
+        display: block;
+      }
+
+      .dark .theme-btn .moon-icon {
+        display: none;
+      }
+
+      .nav-cta {
+        display: none;
+        height: 32px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+
+      .nav-cta:hover {
+        background: var(--accent-hover);
+      }
+
+      @media (min-width: 640px) {
+        .nav-cta {
+          display: inline-flex;
+        }
+      }
+
+      /* Main Section */
+      main {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        padding: 64px 0 96px;
+      }
+
+      @media (min-width: 640px) {
+        main {
+          padding: 88px 0 116px;
+        }
+      }
+
+      .hero-glow {
+        pointer-events: none;
+        position: absolute;
+        left: 50%;
+        top: -150px;
+        transform: translateX(-50%);
+        width: min(880px, 95vw);
+        height: 380px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(10, 132, 255, 0.16) 0%, transparent 70%);
+        filter: blur(48px);
+      }
+
+      .hero {
+        position: relative;
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--mist);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 24px;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #30d158;
+        box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.22);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 8vw, 5.25rem);
+        line-height: 1.06;
+        letter-spacing: -0.04em;
+        font-weight: 600;
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #0071e3, #2997ff, #8e5cff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-sub {
+        margin: 22px auto 0;
+        max-width: 650px;
+        font-size: clamp(16.5px, 2.2vw, 20px);
+        line-height: 1.55;
+        color: var(--mute);
+      }
+
+      .hero-sub strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .tags {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .tag {
+        border: 1px solid var(--line);
+        background: var(--mist);
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--mute);
+      }
+
+      /* Contact Cards Grid */
+      .cards {
+        position: relative;
+        margin-top: 52px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      @media (min-width: 768px) {
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--mist);
+        padding: 28px;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon-box.green {
+        background: var(--green-bg);
+        color: #25d366;
+      }
+
+      .icon-box.blue {
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+        color: var(--accent);
+      }
+
+      .chip {
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .chip.green {
+        background: var(--green-bg);
+        color: var(--green-text);
+      }
+
+      .chip.blue {
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+        color: var(--accent);
+      }
+
+      .card h2 {
+        margin: 22px 0 0;
+        font-size: 25px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .card p {
+        margin: 10px 0 0;
+        font-size: 15px;
+        line-height: 1.58;
+        color: var(--mute);
+      }
+
+      .meta-row {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--soft);
+      }
+
+      .meta-row strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .copy-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--mute);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .copy-btn:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        margin-top: 28px;
+        height: 48px;
+        width: 100%;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 500;
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover {
+        background: var(--mist-hover);
+      }
+
+      .btn-primary:active,
+      .btn-secondary:active {
+        transform: scale(0.98);
+      }
+
+      /* Checklist Box */
+      .checklist-box {
+        margin-top: 28px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: color-mix(in srgb, var(--mist) 65%, transparent);
+        padding: 26px;
+      }
+
+      .checklist-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      @media (min-width: 768px) {
+        .checklist-layout {
+          grid-template-columns: 1fr 1.6fr;
+          align-items: start;
+        }
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0;
+      }
+
+      .checklist-box h3 {
+        margin: 8px 0 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .checklist-box .hint {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--mute);
+      }
+
+      .checklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 640px) {
+        .checklist {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .checklist li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 13px 14px;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+
+      .check-dot {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+
+      .tg-bar {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--mute);
+      }
+
+      .tg-link {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .tg-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+        padding: 44px 0;
+        background: var(--surface);
+      }
+
+      .footer-top {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .footer-top {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .footer-desc {
+        margin: 12px 0 0;
+        max-width: 420px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--mute);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+      }
+
+      .footer-links a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--mute);
+        transition: color 0.2s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      .footer-bottom {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--soft);
       }
     </style>
   </head>
-  <body class="min-h-full bg-surface text-ink">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header>
+      <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="ZDOTS Ads Home">
+          <img
+            src="./zdots/3.png"
+            alt="ZDOTS"
+            class="brand-wordmark light-only"
+            onerror="this.style.display='none';document.getElementById('brand-fb').style.display='inline';"
+          />
+          <img
+            src="./zdots/4.png"
+            alt="ZDOTS"
+            class="brand-wordmark dark-only"
+            onerror="this.style.display='none';document.getElementById('brand-fb').style.display='inline';"
+          />
+          <span id="brand-fb" class="brand-fallback">zdots</span>
+          <span class="badge-pill mono">Ads</span>
+        </a>
+
+        <div class="nav-actions">
+          <a
+            href="https://zdots.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >
+            zdots.net ↗
+          </a>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="theme-btn"
+            aria-label="Toggle color theme"
+            title="Toggle Light / Dark mode"
+          >
+            <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <a href="#contact" class="nav-cta">Contact ZDOTS</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero">
+          <div class="status-pill mono">
+            <span class="live-dot"></span>
+            Official Advertising Desk · ZDOTS
+          </div>
+
+          <h1>
+            Advertise with <span class="gradient-text">ZDOTS.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Want to promote your brand inside <strong>Crkle</strong> and other
+            <strong>ZDOTS</strong> apps &amp; websites? Contact our team directly on
+            <strong>WhatsApp</strong> or <strong>Email</strong> with your complete ad details.
+          </p>
+
+          <div class="tags mono">
+            <span class="tag">Crkle</span>
+            <span class="tag">ZDOTS Web Portals</span>
+            <span class="tag">ZDOTS Mobile &amp; Desktop Apps</span>
+            <span class="tag">ZDOTS Ecosystem Services</span>
+          </div>
+        </div>
+
+        <section id="contact" class="cards" aria-label="Contact options">
+          <!-- WhatsApp Card -->
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="icon-box green" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                </span>
+                <span class="chip green mono">Fastest Reply</span>
+              </div>
+
+              <h2>Contact on WhatsApp</h2>
+              <p>
+                Message ZDOTS directly on WhatsApp and share your brand, target app (e.g., Crkle),
+                and ad details to get started right away.
+              </p>
+
+              <div class="meta-row mono">
+                <span>WhatsApp:</span>
+                <strong>+880 1872-645606</strong>
+                <span>(@zdotsofficial)</span>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/8801872645606?text=Hello%20ZDOTS%20team!%20I%20would%20like%20to%20advertise%20across%20ZDOTS%20apps%20%26%20websites%20(e.g.%2C%20Crkle).%20Here%20are%20my%20ad%20details%3A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Message ZDOTS on WhatsApp ↗
+            </a>
+          </div>
+
+          <!-- Email Card -->
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="icon-box blue" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span class="chip blue mono">Full Ad Details</span>
+              </div>
+
+              <h2>Send Details via Email</h2>
+              <p>
+                Email your complete advertisement brief, posters, links, and campaign requirements
+                directly to the ZDOTS team.
+              </p>
+
+              <div class="meta-row mono">
+                <strong>contact@zdots.net</strong>
+                <button id="copy-email" type="button" class="copy-btn">Copy</button>
+              </div>
+            </div>
+
+            <a
+              href="mailto:contact@zdots.net?subject=Advertising%20Inquiry%20%E2%80%94%20ZDOTS%20Ads&body=Hello%20ZDOTS%20Team%2C%0A%0AI%20would%20like%20to%20place%20an%20advertisement%20across%20ZDOTS%20apps%20%2F%20websites.%0A%0ABrand%20%2F%20Business%20Name%3A%0ATarget%20App%20%2F%20Website%20(e.g.%2C%20Crkle)%3A%0ADestination%20Link%20(Website%20%2F%20WhatsApp%20%2F%20Page)%3A%0AAd%20Details%20%26%20Preferred%20Duration%3A%0A%0ALooking%20forward%20to%20hearing%20from%20you."
+              class="btn-secondary"
+            >
+              Email contact@zdots.net ↗
+            </a>
+          </div>
+        </section>
+
+        <!-- Checklist -->
+        <section class="checklist-box" aria-label="Ad brief checklist">
+          <div class="checklist-layout">
+            <div>
+              <p class="eyebrow mono">Before You Message</p>
+              <h3>What to include in your Email or WhatsApp</h3>
+              <p class="hint">
+                Sending these details upfront helps our team review and respond faster.
+              </p>
+            </div>
+
+            <ul class="checklist">
+              <li>
+                <span class="check-dot">✓</span>
+                <span>Your brand or business name &amp; website/social link</span>
+              </li>
+              <li>
+                <span class="check-dot">✓</span>
+                <span>Which ZDOTS app or website you want to advertise on (e.g., Crkle)</span>
+              </li>
+              <li>
+                <span class="check-dot">✓</span>
+                <span>Your ad creative / details (poster, banner, or message copy)</span>
+              </li>
+              <li>
+                <span class="check-dot">✓</span>
+                <span>Preferred campaign duration &amp; start date</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tg-bar">
+            <span>Prefer Telegram? Reach ZDOTS on Telegram as well.</span>
+            <a
+              href="https://t.me/zdotsnet"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tg-link"
+            >
+              @zdotsnet ↗
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="brand">
+              <strong style="font-size: 16px; letter-spacing: -0.02em;">ZDOTS</strong>
+              <span class="badge-pill mono">Ads</span>
+            </div>
+            <p class="footer-desc">
+              Official ecosystem advertising desk by
+              <a href="https://zdots.net" target="_blank" rel="noopener noreferrer" style="color: var(--ink); font-weight: 500;">ZDOTS</a>.
+              Connecting brands with active audiences across Crkle and ZDOTS digital products.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <a href="https://zdots.net" target="_blank" rel="noopener noreferrer">zdots.net ↗</a>
+            <a href="https://github.com/zdot-cloud" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/company/zdots" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/zdotsofficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.youtube.com/@zdotsofficial" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            <a href="https://t.me/zdotsnet" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a href="https://x.com/zdotsnet" target="_blank" rel="noopener noreferrer">X ↗</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 ZDOTS. All rights reserved.</span>
+          <span class="mono">
+            Direct Advertising Desk ·
+            <a href="mailto:contact@zdots.net" style="color: var(--mute);">contact@zdots.net</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var isDark = document.documentElement.classList.toggle("dark");
+            try {
+              localStorage.setItem("zdots-ads-theme", isDark ? "dark" : "light");
+            } catch (e) {}
+          });
+        }
+        var copyBtn = document.getElementById("copy-email");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText("contact@zdots.net").then(function () {
+                copyBtn.textContent = "Copied ✓";
+                setTimeout(function () {
+                  copyBtn.textContent = "Copy";
+                }, 2000);
+              });
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
